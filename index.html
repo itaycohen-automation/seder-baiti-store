@@ -2,102 +2,358 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>סדר ביתי | פחות שיער על הספה, פחות שיער בניקוז</title>
-<meta name="description" content="שני מוצרים פשוטים לבית עם חיות ומקלחות: רולר רב-פעמי לשיער של חיות ומסנני סיליקון לניקוז. משלוח עד הבית כלול במחיר.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>בית עם זנב | רולר רב-פעמי לשיער של חיות</title>
+<meta name="description" content="רולר שאוסף שיער של חתולים וכלבים מהספה, מהמיטה ומהרכב לתוך מיכל. בלי דפים דביקים ובלי מילויים. 69 ₪ כולל משלוח.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://seder-baiti.onrender.com/">
+<meta property="og:title" content="בית עם זנב | רולר רב-פעמי לשיער של חיות">
+<meta property="og:description" content="רולר שאוסף שיער של חתולים וכלבים מבדים לתוך מיכל. בלי דפים דביקים ובלי מילויים.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 26c10 2 18-4 16-12-1-5-7-6-9-2-2 3 1 6 4 4' fill='none' stroke='%231D2129' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
-:root{--ink:#1f2a44;--muted:#545d6e;--bg:#faf8f4;--card:#fff;--accent:#226b5d;--line:#e3ded4;--warn:#8a4300}
-*{box-sizing:border-box}body{margin:0;font-family:"Rubik","Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-a{color:var(--accent)}header,main,footer{max-width:1040px;margin:0 auto;padding:0 16px}
-header{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding-top:18px}
-.brand{font-weight:700;font-size:1.4rem}.cartbtn{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}
-.cancel-link{font-weight:700}
-.notice{background:#fff4e5;border:1px solid #f0c48a;color:var(--warn);padding:10px 14px;border-radius:10px;margin:16px 0}
-.hero h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:.4em 0 .2em}.hero p{color:var(--muted);max-width:62ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:16px;margin:24px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column}
-.card svg{width:100%;height:150px;background:#f1eee8;border-radius:10px}
-.card h2{font-size:1.15rem;margin:.6em 0 .2em}.price{font-weight:700;font-size:1.25rem}.small{font-size:.85rem;color:var(--muted)}
-.card ul{padding-inline-start:1.1em;color:var(--muted);margin:.4em 0 1em}
-.btn{margin-top:auto;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px;font:inherit;cursor:pointer}
-section.policy{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
-#cart{position:fixed;inset-block:0;inset-inline-start:0;width:min(380px,100%);background:#fff;border-inline-end:1px solid var(--line);padding:16px;transform:translateX(100%);transition:transform .2s;overflow:auto;box-shadow:0 0 20px #0002}
-#cart.open{transform:none}#cart li{display:flex;justify-content:space-between;gap:8px;margin:.3em 0}
-label{display:block;margin:.5em 0 .1em;font-size:.9rem}input,textarea{width:100%;padding:8px;border:1px solid #b9b3a7;border-radius:8px;font:inherit}
-#place{width:100%;margin-top:12px}
-#paypal-area{margin-top:10px;padding:10px;border:1px dashed #b9b3a7;border-radius:10px;font-size:.85rem;color:var(--muted)}
-footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
-:focus-visible{outline:3px solid #f2a541;outline-offset:2px}
+:root{
+  --ink:#1D2129; --paper:#FFFFFF; --mist:#EEF2F0; --collar:#2448B8; --collar-deep:#1B3790;
+  --tennis:#D9F06A; --fur:#9AA3AD; --line:#DDE3E0; --soft:#5C6670;
+  --display:"Secular One","Assistant",system-ui,sans-serif;
+  --body:"Assistant",system-ui,"Segoe UI",Arial,sans-serif;
+  --measure:680px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);padding-bottom:84px}
+img,svg{max-width:100%;display:block}
+a{color:var(--collar)}
+.wrap{max-width:var(--measure);margin:0 auto;padding-inline:max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-left))}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,9vw,52px);line-height:1.05}
+h2{font-size:clamp(26px,6.4vw,36px);line-height:1.12;margin-bottom:14px}
+h3{font-size:20px;line-height:1.25}
+p{margin:0 0 12px}
+.band{padding-block:44px}
+.band.mist{background:var(--mist)}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:14px}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:22px;color:var(--ink);text-decoration:none}
+.logo svg{width:30px;height:30px}
+.top a.ask{font-weight:600;text-decoration:none;font-size:16px;padding:12px 4px;display:inline-block}
+.logo{min-height:44px}
+
+/* hero */
+.hero{padding-top:4px;padding-bottom:36px}
+.hero-grid{display:grid;gap:22px}
+.hero-art{background:var(--mist);border-radius:22px;overflow:hidden;position:relative}
+.art-cap{font-size:13px;color:var(--soft);margin:8px 4px 0}
+.sub{font-size:19px;color:var(--soft);max-width:34ch}
+.buy{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.price{font-family:var(--display);font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.price small{display:block;font-family:var(--body);font-size:14px;color:var(--soft);margin-top:4px}
+.btn{appearance:none;border:0;border-radius:14px;background:var(--collar);color:#fff;font:700 18px/1 var(--body);padding:17px 26px;min-height:54px;cursor:pointer;flex:1 1 180px;text-align:center}
+.btn:hover{background:var(--collar-deep)}
+.btn[aria-disabled="true"]{background:var(--ink)}
+.facts{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.facts li{display:flex;gap:10px;align-items:baseline;font-size:16px}
+.facts li::before{content:"";flex:0 0 9px;height:9px;border-radius:50%;background:var(--collar);transform:translateY(-1px)}
+.sticker{display:inline-block;background:var(--tennis);color:var(--ink);font-weight:700;font-size:14px;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+
+/* situations */
+.situ{display:grid;gap:14px;margin-top:6px}
+.situ div{display:flex;gap:14px;align-items:center;background:var(--paper);border-radius:16px;padding:14px 16px}
+.situ svg{flex:0 0 46px;height:46px}
+.situ strong{display:block;font-size:18px}
+.situ span{color:var(--soft);font-size:15px}
+
+/* steps */
+.steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:22px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;counter-increment:s}
+.steps .num{font-family:var(--display);color:var(--collar);font-size:18px}
+.steps svg{width:96px;height:72px;background:var(--mist);border-radius:14px}
+
+/* comparison */
+.cmp{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}
+.cmp th,.cmp td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.cmp thead th{font-family:var(--display);font-weight:400;font-size:17px}
+.cmp td:first-child{color:var(--soft);width:34%}
+.cmp .us{background:rgba(36,72,184,.06)}
+
+/* box & fit */
+.split{display:grid;gap:18px}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.yes::before{content:"✓";color:var(--collar);font-weight:700;margin-inline-end:8px}
+.no::before{content:"✕";color:#B23A3A;font-weight:700;margin-inline-end:8px}
+
+/* shipping timeline */
+.timeline{list-style:none;padding:0;margin:18px 0 0;position:relative}
+.timeline::before{content:"";position:absolute;inset-inline-start:11px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.timeline li{position:relative;padding-inline-start:38px;padding-bottom:18px}
+.timeline li::before{content:"";position:absolute;inset-inline-start:4px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--collar)}
+.timeline b{display:block;font-family:var(--display);font-weight:400;font-size:18px}
+
+/* guarantee */
+.promise{background:var(--ink);color:#fff;border-radius:22px;padding:28px 22px}
+.promise h2{color:#fff}
+.promise p{color:#D7DCE0}
+.promise a{color:var(--tennis)}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding-block:4px}
+summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--display);color:var(--collar);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft)}
+
+/* footer */
+footer{background:var(--mist);padding-block:34px;font-size:15px;color:var(--soft)}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:14px}
+footer nav a{color:var(--ink);display:inline-block;padding:10px 0}
+
+/* sticky bar + sheet */
+.bar{position:fixed;inset-inline:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;gap:12px;align-items:center;transform:translateY(110%);transition:transform .25s ease;z-index:20}
+.bar.show{transform:none}
+.bar .p{font-family:var(--display);font-size:24px;line-height:1}
+.bar .p small{display:block;font-family:var(--body);font-size:13px;color:var(--soft)}
+.bar .btn{flex:1;min-height:50px;padding:14px}
+.scrim{position:fixed;inset:0;background:rgba(29,33,41,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+.sheet{position:fixed;inset-inline:0;bottom:0;background:var(--paper);border-radius:22px 22px 0 0;padding:20px max(18px,env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));transform:translateY(105%);transition:transform .25s ease;z-index:31;max-width:560px;margin:0 auto}
+.open .scrim{opacity:1;pointer-events:auto}
+.open .sheet{transform:none}
+.sheet .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.sheet .close{position:absolute;top:12px;inset-inline-end:12px;border:0;background:var(--mist);border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer}
+.note{background:var(--mist);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15px}
+
+:focus-visible{outline:3px solid var(--collar);outline-offset:3px;border-radius:6px}
+@media (min-width:860px){
+  .hero-grid{grid-template-columns:1.05fr 1fr;align-items:center;gap:40px}
+  .hero .wrap{max-width:1080px}
+  .split{grid-template-columns:1fr 1fr}
+  body{padding-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header>
- <div class="brand">סדר ביתי</div>
- <nav aria-label="קישורים חשובים"><a class="cancel-link" href="#cancel">ביטול עסקה</a> · <a href="#shipping">משלוח</a> · <a href="#contact">יצירת קשר</a></nav>
- <button class="cartbtn" aria-controls="cart" aria-expanded="false" id="opencart">סל (<span id="count">0</span>)</button>
+<header class="wrap top">
+  <a class="logo" href="#" aria-label="בית עם זנב, דף הבית">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 25c10 2 18-4 16-12-1-5-7-6-9-2-2 3 1 6 4 4" fill="none" stroke="#1D2129" stroke-width="3" stroke-linecap="round"/></svg>
+    בית עם זנב
+  </a>
+  <a class="ask" href="#contact">שאלה? כתבו לנו</a>
 </header>
+
 <main>
-<p class="notice" role="status" id="modeNotice"><strong>בקרוב: החנות עדיין לא פתוחה להזמנות.</strong> אפשר לעיין במוצרים ובתנאים. ההזמנות והתשלום ייפתחו אחרי השלמת הרישום והבדיקות.</p>
-<section class="hero"><h1>פחות שיער על הספה. פחות שיער בניקוז.</h1>
-<p>שני מוצרים קטנים לבית עם חיות ועם מקלחת עמוסה. המחיר כולל משלוח עד הבית. המוצרים נשלחים ישירות מהספק בחו״ל, ולכן לכל הזמנה מוצג תאריך אספקה אחרון לפני התשלום.</p></section>
-<div class="grid" id="products"></div>
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+  <div class="hero-art">
+    <svg id="heroArt" viewBox="0 0 400 300" role="img" aria-label="איור: רולר עובר על בד של ספה ואוסף שיער של חיות">
+      <defs>
+        <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 4h8M4 0v8" stroke="#3B4350" stroke-width=".6" opacity=".35"/></pattern>
+        <clipPath id="dirty"><rect id="dirtyRect" x="0" y="0" width="400" height="300"/></clipPath>
+      </defs>
+      <rect x="22" y="40" width="356" height="220" rx="26" fill="#2E3440"/>
+      <rect x="22" y="40" width="356" height="220" rx="26" fill="url(#weave)"/>
+      <g id="fur" clip-path="url(#dirty)" stroke="#C9D1D8" stroke-width="1.6" stroke-linecap="round" fill="none"></g>
+      <g id="roller">
+        <path d="M-14 -34 C -12 -70 6 -88 44 -96" stroke="#1D2129" stroke-width="14" stroke-linecap="round" fill="none"/>
+        <path d="M-14 -34 C -12 -70 6 -88 44 -96" stroke="#2448B8" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <rect x="-50" y="-36" width="100" height="52" rx="20" fill="#F7F9F8" stroke="#1D2129" stroke-width="3"/>
+        <path d="M-36 -18h72" stroke="#1D2129" stroke-width="1.6" opacity=".35"/>
+        <rect x="-44" y="10" width="88" height="26" rx="13" fill="#2448B8" stroke="#1D2129" stroke-width="3"/>
+        <path d="M-34 17v12M-22 17v12M-10 17v12M2 17v12M14 17v12M26 17v12" stroke="#fff" stroke-width="1.6" opacity=".55" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+  <p class="art-cap">איור להמחשה. תמונות אמיתיות של המוצר יעלו לפני פתיחת ההזמנות.</p>
+  </div>
+  <div>
+    <span class="sticker">בלי דפים דביקים. בלי מילויים.</span>
+    <h1>השיער של החתול על הספה? גלגול אחד, והוא בפנים.</h1>
+    <p class="sub" style="margin-top:14px">רולר רב-פעמי שאוסף שיער של חתולים וכלבים מבדים לתוך מיכל קטן. מרוקנים לפח וממשיכים.</p>
+    <div class="buy">
+      <div class="price">69 ₪<small>כולל משלוח עד אליכם</small></div>
+      <button class="btn" data-buy aria-disabled="true">פותחים הזמנות בקרוב</button>
+    </div>
+    <ul class="facts">
+      <li>בדרך כלל מגיע תוך 10 עד 15 ימי עסקים, עם מספר מעקב במייל</li>
+      <li>לא הגיע עד התאריך האחרון? מבטלים בלי דמי ביטול ומקבלים את כל הכסף</li>
+      <li>שירות בעברית, תשובה מאדם תוך יום עסקים</li>
+      <li>תשלום מאובטח דרך PayPal, בכרטיס אשראי או בחשבון PayPal</li>
+    </ul>
+  </div>
+ </div>
+</section>
 
-<section class="policy" id="shipping"><h2>משלוח ואספקה</h2>
-<p>המשלוח כלול במחיר. המוצרים נשלחים מהספק בסין ישירות אליכם. זמן האספקה החציוני מסין לישראל הוא כ-9 ימים, ובדרך כלל בין 4 ל-16 ימים. אנחנו מתחייבים לתאריך אספקה אחרון של <strong>21 יום</strong> מההזמנה, והוא מוצג בכל הזמנה. אם המוצר לא הגיע עד התאריך הזה, אפשר לבטל ללא דמי ביטול ולקבל את מלוא הכסף.</p></section>
+<section class="band mist">
+ <div class="wrap">
+  <h2>שלושת המקומות שהשיער לא עוזב</h2>
+  <div class="situ">
+    <div><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="4" y="18" width="38" height="16" rx="6" fill="#1D2129"/><rect x="8" y="10" width="30" height="12" rx="5" fill="#3B4350"/><path d="M12 22l3-4M20 24l2-5M29 21l3-3M35 25l2-4" stroke="#C9D1D8" stroke-width="1.6" stroke-linecap="round"/></svg><p style="margin:0"><strong>הספה הכהה</strong><span>חתול לבן, ספה אפורה. כולם יודעים איך זה נגמר.</span></p></div>
+    <div><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="4" y="20" width="38" height="14" rx="4" fill="#3B4350"/><rect x="6" y="14" width="12" height="8" rx="3" fill="#E7ECEA"/><path d="M22 20l2-4M28 22l3-4M35 21l2-4" stroke="#C9D1D8" stroke-width="1.6" stroke-linecap="round"/></svg><p style="margin:0"><strong>המיטה והשמיכה</strong><span>אחרי לילה אחד שהכלב ישן איתכם.</span></p></div>
+    <div><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M8 34V18a6 6 0 016-6h18a6 6 0 016 6v16z" fill="#3B4350"/><path d="M15 24l2-4M23 26l2-5M31 24l2-4" stroke="#C9D1D8" stroke-width="1.6" stroke-linecap="round"/></svg><p style="margin:0"><strong>המושב האחורי ברכב</strong><span>כל נסיעה לווטרינר משאירה מזכרת.</span></p></div>
+  </div>
+ </div>
+</section>
 
-<section class="policy" id="cancel"><h2>ביטול עסקה והחזרות</h2>
-<ul>
-<li>אפשר לבטל מיום ההזמנה ועד 14 יום מקבלת המוצר או ממסמך הגילוי, המאוחר מביניהם.</li>
-<li>ביטול שלא בגלל פגם: דמי ביטול של 5% מהמחיר או 100 ₪, הנמוך מביניהם. הסכום כולל את כל עלויות המשלוח והאריזה, ולא נגבה דבר מעבר לו.</li>
-<li>מוצר פגום, שונה מהתיאור, או שלא הגיע עד התאריך האחרון: ללא דמי ביטול, ואין צורך לשלוח את המוצר בחזרה.</li>
-<li>אזרחים ותיקים, אנשים עם מוגבלות ועולים חדשים: עד 4 חודשים, כשההזמנה כללה שיחה איתנו.</li>
-<li>ההחזר יבוצע לאמצעי התשלום המקורי בתוך 14 יום מקבלת הודעת הביטול.</li>
-<li>איך מבטלים: במייל, בטלפון או בטופס באתר. נדרשים רק שם ומספר תעודת זהות.</li>
-</ul></section>
+<section class="band">
+ <div class="wrap">
+  <h2>איך זה עובד</h2>
+  <ol class="steps">
+    <li><svg viewBox="0 0 96 72" aria-hidden="true"><rect x="8" y="44" width="80" height="16" rx="5" fill="#3B4350"/><rect x="30" y="14" width="26" height="34" rx="9" fill="#fff" stroke="#1D2129" stroke-width="2.5"/><path d="M18 30h8M62 30h8" stroke="#2448B8" stroke-width="2.5" stroke-linecap="round"/></svg><div><span class="num">שלב 1</span><h3>מגלגלים קדימה ואחורה</h3><p style="margin:0;color:var(--soft)">תנועות קצרות על הבד. אין צורך ללחוץ חזק.</p></div></li>
+    <li><svg viewBox="0 0 96 72" aria-hidden="true"><rect x="28" y="12" width="40" height="48" rx="12" fill="#fff" stroke="#1D2129" stroke-width="2.5"/><path d="M36 40c6-4 10 4 16 0s8 2 10-1M36 47c5-3 9 3 14 0s9 2 12-1" stroke="#9AA3AD" stroke-width="2" stroke-linecap="round" fill="none"/></svg><div><span class="num">שלב 2</span><h3>השיער נאסף פנימה</h3><p style="margin:0;color:var(--soft)">המברשת מעבירה את השיער לתוך המיכל שבגוף הרולר.</p></div></li>
+    <li><svg viewBox="0 0 96 72" aria-hidden="true"><path d="M36 26h24l-3 34H39z" fill="#E7ECEA" stroke="#1D2129" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 26h36" stroke="#1D2129" stroke-width="2.5" stroke-linecap="round"/><path d="M48 6v12M42 12l6 6 6-6" stroke="#2448B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><div><span class="num">שלב 3</span><h3>פותחים ומרוקנים לפח</h3><p style="margin:0;color:var(--soft)">המכסה נפתח, השיער יוצא, והרולר מוכן לפעם הבאה.</p></div></li>
+  </ol>
+ </div>
+</section>
 
-<section class="policy" id="contact"><h2>פרטי העסק ויצירת קשר</h2>
-<p id="bizDetails">שם העסק, מספר עוסק, כתובת בישראל, טלפון ודוא״ל יופיעו כאן לפני הפתיחה. החוק מחייב לפרסם אותם במכירה מרחוק.</p></section>
+<section class="band mist">
+ <div class="wrap">
+  <h2>למה לא עוד רולר דביק</h2>
+  <table class="cmp">
+    <thead><tr><th scope="col"></th><th scope="col">רולר דביק</th><th scope="col" class="us">הרולר שלנו</th></tr></thead>
+    <tbody>
+      <tr><td>מילויים</td><td>קונים שוב ושוב</td><td class="us">אין, הוא רב-פעמי</td></tr>
+      <tr><td>פסולת</td><td>דפים דביקים לפח</td><td class="us">רק השיער עצמו</td></tr>
+      <tr><td>שטח גדול כמו ספה</td><td>הדף מתמלא מהר</td><td class="us">מרוקנים וממשיכים</td></tr>
+      <tr><td>מתאים לעור, למשי או לחיה עצמה</td><td>לא</td><td class="us">לא. הוא נועד לבדים</td></tr>
+    </tbody>
+  </table>
+ </div>
+</section>
 
-<section class="policy" id="a11y"><h2>הצהרת נגישות</h2><p>האתר נבנה לפי WCAG 2.1 ברמה AA: ניווט מלא במקלדת, טקסט חלופי, ניגודיות מספקת ותמיכה בקוראי מסך. נתקלתם בבעיה? כתבו לנו לכתובת שבפרטי העסק.</p></section>
+<section class="band">
+ <div class="wrap split">
+  <div>
+    <h2>מה מקבלים</h2>
+    <ul class="list">
+      <li class="yes">רולר אחד עם מיכל איסוף מובנה</li>
+      <li class="yes">גוף מפלסטיק ABS ומברשת מבד פוליאסטר</li>
+      <li class="yes">משלוח עד נקודת איסוף או עד הבית, לפי הכתובת שלכם</li>
+    </ul>
+  </div>
+  <div>
+    <h2>על מה זה עובד</h2>
+    <ul class="list">
+      <li class="yes">ספות ופופים מבד</li>
+      <li class="yes">מצעים, שמיכות ושטיחים</li>
+      <li class="yes">מושבי רכב ומעילים</li>
+      <li class="no">עור, משי ובדים עדינים</li>
+      <li class="no">פרווה של החיה עצמה. זה לא מברשת</li>
+    </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band mist" id="shipping">
+ <div class="wrap">
+  <h2>מתי זה מגיע</h2>
+  <p>הרולר נשלח ישירות מהמחסן של הספק בחו״ל. זה מה שאפשר לצפות לו:</p>
+  <ol class="timeline">
+    <li><b>יום ההזמנה</b>אישור במייל, עם תאריך אספקה אחרון.</li>
+    <li><b>תוך 3 ימי עסקים</b>מספר מעקב במייל.</li>
+    <li><b>בדרך כלל 10 עד 15 ימי עסקים</b>החבילה מגיעה לנקודת האיסוף או אליכם הביתה.</li>
+    <li><b>עד 21 יום, מובטח</b>לא הגיע עד אז? מבטלים בלי דמי ביטול ומקבלים את כל הכסף.</li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="cancel">
+ <div class="wrap">
+  <div class="promise">
+    <h2>ביטול והחזרות, בלי אותיות קטנות</h2>
+    <p>הגיע פגום, שונה מהתיאור, או לא הגיע עד התאריך האחרון? מחזירים לכם את מלוא הסכום, בלי דמי ביטול ובלי צורך לשלוח אותו בחזרה.</p>
+    <p style="margin:0">בנוסף, לפי חוק הגנת הצרכן אפשר לבטל עד 14 יום מקבלת המוצר. דמי הביטול הם 5% או 100 ₪, הנמוך מביניהם, כולל כל עלויות המשלוח. מוצר פגום או משלוח שאיחר: בלי דמי ביטול בכלל. <a href="#contact">איך מבטלים</a></p>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>שאלות שאנשים שואלים</h2>
+  <details><summary>זה עובד גם על שיער ארוך?</summary><p>כן, הוא אוסף שיער קצר וארוך מבדים. אחרי כמה מעברים על אזור גדול כדאי לרוקן את המיכל.</p></details>
+  <details><summary>אפשר להשתמש על ספת עור?</summary><p>לא. הוא נועד לבדים, ועל עור הוא עלול להשאיר סימנים.</p></details>
+  <details><summary>צריך סוללות או מילויים?</summary><p>לא. אין בו חשמל, סוללות או דפים דביקים. הוא עובד ממגע עם הבד.</p></details>
+  <details><summary>איך מנקים אותו?</summary><p>פותחים את המכסה ומרוקנים את השיער לפח. לא צריך מים או מילויים.</p></details>
+  <details><summary>מאיפה הוא נשלח, ויש מכס או מע״מ?</summary><p>הרולר נשלח מהמחסן של הספק בחו״ל. המחיר כבר כולל משלוח, וכל תשלום שנדרש בקופה מוצג לפני האישור.</p></details>
+  <details><summary>איך מבטלים או מחזירים?</summary><p>כותבים לנו במייל או בטופס באתר. מספיקים שם ומספר תעודת זהות. ההחזר יוצא לאמצעי התשלום המקורי תוך 14 יום.</p></details>
+  <details><summary>מי אתם?</summary><p>חנות ישראלית קטנה לבעלי חיות. מכרנו מוצר אחד שבדקנו, ואנחנו עונים בעצמנו לכל פנייה.</p></details>
+  <details><summary>התשלום מאובטח?</summary><p>התשלום יתבצע דרך PayPal, בכרטיס אשראי או בחשבון PayPal. אנחנו לא רואים ולא שומרים את פרטי הכרטיס.</p></details>
+ </div>
+</section>
+
+<section class="band mist" id="contact">
+ <div class="wrap">
+  <h2>יש לכם שאלה? אנחנו עונים</h2>
+  <p>כותבים לנו, ואדם עונה בעברית תוך יום עסקים.</p>
+  <p>אנחנו חנות חדשה, ולכן עדיין אין כאן ביקורות של לקוחות. לא נמציא ביקורות. נעדכן כאן ביקורות אמיתיות כשיגיעו.</p>
+  <p id="contactLine" style="font-weight:700">כתובת המייל ופרטי העסק יופיעו כאן עם פתיחת ההזמנות.</p>
+  <div class="buy" style="margin-top:22px">
+    <div class="price">69 ₪<small>כולל משלוח · ביטול לפי חוק הגנת הצרכן</small></div>
+    <button class="btn" data-buy aria-disabled="true">פותחים הזמנות בקרוב</button>
+  </div>
+ </div>
+</section>
 </main>
 
-<aside id="cart" aria-label="סל קניות">
- <h2>הסל שלך</h2><ul id="items"></ul><p>סה״כ לתשלום (כולל משלוח): <strong id="total">0 ₪</strong></p>
- <p class="small" id="deliverBy"></p>
- <form id="checkout" novalidate>
-  <label for="fname">שם מלא</label><input id="fname" autocomplete="name" required>
-  <label for="phone">טלפון</label><input id="phone" autocomplete="tel" inputmode="tel" dir="ltr" required>
-  <label for="email">דוא״ל</label><input id="email" type="email" autocomplete="email" dir="ltr" required>
-  <label for="addr">כתובת למשלוח</label><textarea id="addr" rows="2" autocomplete="street-address" required></textarea>
-  <label><input type="checkbox" id="terms" required style="width:auto"> קראתי את מדיניות הביטול ואת תאריך האספקה האחרון</label>
-  <label><input type="checkbox" id="mkt" style="width:auto"> אשמח לקבל עדכונים ומבצעים (לא חובה)</label>
-  <button class="btn" id="place" type="submit">ביצוע הזמנת בדיקה</button>
- </form>
- <div id="paypal-area">התשלום יתבצע דרך PayPal, בכרטיס אשראי או בחשבון PayPal. כרגע התשלום כבוי, ושום כסף לא נגבה.</div>
- <p id="result" role="status"></p>
-</aside>
+<footer>
+ <div class="wrap">
+  <nav aria-label="מידע">
+    <a href="#shipping">משלוח</a><a href="#cancel">ביטול עסקה והחזרות</a><a href="#contact">יצירת קשר</a><a href="#a11y">הצהרת נגישות</a><a href="guide.html">מדריך: שיער של חיות על הספה</a>
+  </nav>
+  <p id="biz">בית עם זנב · פרטי העסק (שם, מספר עוסק, כתובת) יפורסמו לפני פתיחת ההזמנות.</p>
+  <p id="a11y">נגישות: האתר נבנה לפי WCAG 2.1 ברמה AA, עם ניווט מקלדת, טקסט חלופי וניגודיות מספקת. נתקלתם בבעיה? כתבו לנו.</p>
+ </div>
+</footer>
 
-<footer><p>© סדר ביתי · התמונות הן איורים להמחשה, לא צילומי מוצר · <a href="#cancel">ביטול עסקה</a></p></footer>
+<div class="bar" id="bar" aria-hidden="true">
+  <div class="p">69 ₪<small>כולל משלוח</small></div>
+  <button class="btn" data-buy aria-disabled="true" tabindex="-1">פותחים הזמנות בקרוב</button>
+</div>
+
+<div id="sheetRoot">
+  <div class="scrim" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button class="close" data-close aria-label="סגירה">×</button>
+    <h3 id="sheetTitle" style="margin-bottom:8px">הרולר של בית עם זנב</h3>
+    <div class="row"><span>מחיר כולל משלוח</span><b>69 ₪</b></div>
+    <div class="row"><span>תאריך אספקה אחרון</span><b id="dlv"></b></div>
+    <div class="note" id="sheetNote">אנחנו משלימים את הרישום ואת בדיקות הספק, ופותחים הזמנות בקרוב. עדיין אי אפשר לשלם כאן, ולא נאספים פרטים.</div>
+  </div>
+</div>
+
 <script>
-const LIVE=false; // stays false until the launch gates in 04_LAUNCH_READINESS.md pass
-const PRELAUNCH=true; // public pre-launch: no checkout form, no personal data collected
-const P=[
- {id:"roller",name:"רולר רב-פעמי לשיער של חיות, עם מיכל איסוף",price:69,origin:"סין",points:["מגלגלים קדימה ואחורה על הספה, המיטה או מושב הרכב","השיער נאסף לתוך מיכל שמתרוקן בלחיצה, בלי מילויים דביקים","גוף מפלסטיק ABS ובד פוליאסטר"],icon:'<circle cx="70" cy="75" r="32" fill="#226b5d"/><rect x="100" y="68" width="85" height="14" rx="7" fill="#1f2a44"/>'},
- {id:"drain",name:"מסנני סיליקון לשיער בניקוז, 3 יחידות",price:55,origin:"סין",points:["מונחים על פתח הניקוז במקלחת, באמבטיה או בכיור","עוצרים שיער לפני שהוא סותם את הצינור","סיליקון גמיש שאפשר לשטוף, בקוטר של כ-14.6 ס״מ"],icon:'<circle cx="110" cy="75" r="45" fill="#226b5d"/><g fill="#f1eee8"><circle cx="95" cy="60" r="5"/><circle cx="125" cy="60" r="5"/><circle cx="110" cy="75" r="5"/><circle cx="95" cy="90" r="5"/><circle cx="125" cy="90" r="5"/></g>'}
-];
-const cart={},el=id=>document.getElementById(id);
-const fmt=d=>d.toLocaleDateString("he-IL",{day:"numeric",month:"long",year:"numeric"});
-el("products").innerHTML=P.map(p=>`<article class="card"><svg viewBox="0 0 220 150" role="img" aria-label="איור להמחשה של ${p.name}">${p.icon}</svg><span class="small">איור להמחשה, לא צילום מוצר</span><h2>${p.name}</h2><div class="price">${p.price} ₪ <span class="small">כולל משלוח</span></div><ul>${p.points.map(x=>`<li>${x}</li>`).join("")}</ul><span class="small">ארץ ייצור: ${p.origin}</span><button class="btn" data-id="${p.id}">הוספה לסל</button></article>`).join("");
-document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;render();});
-function total(){return Object.entries(cart).reduce((s,[id,q])=>s+q*P.find(x=>x.id===id).price,0)}
-function render(){let n=0;el("items").innerHTML=Object.entries(cart).map(([id,q])=>{const p=P.find(x=>x.id===id);n+=q;return `<li><span>${p.name} × ${q}</span><span>${q*p.price} ₪</span></li>`}).join("");el("count").textContent=n;el("total").textContent=total()+" ₪";const d=new Date();d.setDate(d.getDate()+21);el("deliverBy").textContent=n?`תאריך אספקה אחרון: ${fmt(d)}`:"";}
-if(PRELAUNCH){el("checkout").hidden=true;el("paypal-area").textContent="ההזמנות ייפתחו בקרוב. הסל נשמר רק בדפדפן שלך, ולא נאספים כאן פרטים אישיים.";}
-el("opencart").onclick=()=>{const o=el("cart").classList.toggle("open");el("opencart").setAttribute("aria-expanded",o)};
-el("checkout").onsubmit=e=>{e.preventDefault();const f=["fname","phone","email","addr"];const bad=f.filter(i=>!el(i).value.trim());if(!total()){el("result").textContent="הסל ריק.";return}if(bad.length||!el("terms").checked){el("result").textContent="נא למלא את כל השדות ולאשר את מדיניות הביטול.";(el(bad[0])||el("terms")).focus();return}
- const d=new Date();d.setDate(d.getDate()+21);
- const order={id:"TEST-"+Date.now(),mode:LIVE?"live":"test",created:new Date().toISOString(),deliverBy:d.toISOString().slice(0,10),items:{...cart},total:total(),marketingOptIn:el("mkt").checked,status:"PAID?NO (test)"};
- try{const all=JSON.parse(localStorage.getItem("orders")||"[]");all.push(order);localStorage.setItem("orders",JSON.stringify(all))}catch(_){}
- el("result").textContent=`הזמנת בדיקה ${order.id} נוצרה. לא נגבה כסף. תאריך אספקה אחרון: ${fmt(d)}.`;};
+(function(){
+  const PRELAUNCH = true; // flips to false only when checkout gates pass (09_LAUNCH_READINESS.md)
+  // deterministic fur strokes on the hero swatch
+  const fur=document.getElementById('fur'); let s=7;
+  const rnd=()=>((s=(s*9301+49297)%233280)/233280);
+  let d='';
+  for(let i=0;i<170;i++){const x=40+rnd()*320,y=58+rnd()*186,l=6+rnd()*10,a=rnd()*Math.PI;const x2=x+Math.cos(a)*l,y2=y+Math.sin(a)*l,cx=x+Math.cos(a+.6)*l*.6,cy=y+Math.sin(a+.6)*l*.6;d+=`M${x.toFixed(1)} ${y.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;}
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);fur.appendChild(p);
+  // the one orchestrated moment: roller sweeps, fur behind it disappears
+  const roller=document.getElementById('roller'),dirty=document.getElementById('dirtyRect');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const place=t=>{const x=80+t*170;roller.setAttribute('transform',`translate(${x} 160)`);dirty.setAttribute('x',String(x+50));dirty.setAttribute('width',String(Math.max(0,400-(x+50))));};
+  place(1); // resting state already shows before/after
+  if(!reduce&&document.visibilityState==='visible'){let t0=null;const dur=2600;const step=ts=>{t0??=ts;const t=Math.min(1,(ts-t0)/dur);place(t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2);if(t<1)requestAnimationFrame(step);};setTimeout(()=>requestAnimationFrame(step),400);}
+  // final delivery date
+  const dd=new Date();dd.setDate(dd.getDate()+21);
+  document.getElementById('dlv').textContent=dd.toLocaleDateString('he-IL',{day:'numeric',month:'long'});
+  // sticky bar after hero
+  const bar=document.getElementById('bar'),hero=document.querySelector('.hero');
+  new IntersectionObserver(([e])=>{const show=!e.isIntersecting;bar.classList.toggle('show',show);bar.setAttribute('aria-hidden',String(!show));bar.querySelector('button').tabIndex=show?0:-1;}).observe(hero);
+  // bottom sheet
+  const root=document.getElementById('sheetRoot');let last=null;
+  const open=b=>{last=b;root.classList.add('open');root.querySelector('.close').focus();};
+  const close=()=>{root.classList.remove('open');last&&last.focus();};
+  document.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',()=>open(b)));
+  root.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',close));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('open'))close();});
+})();
 </script>
 </body>
 </html>
