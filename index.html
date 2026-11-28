@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סדר ביתי | פחות שיער על הספה, פחות שיער בניקוז</title>
+<meta name="description" content="שני מוצרים פשוטים לבית עם חיות ומקלחות: רולר רב-פעמי לשיער של חיות ומסנני סיליקון לניקוז. משלוח עד הבית כלול במחיר.">
+<style>
+:root{--ink:#1f2a44;--muted:#545d6e;--bg:#faf8f4;--card:#fff;--accent:#226b5d;--line:#e3ded4;--warn:#8a4300}
+*{box-sizing:border-box}body{margin:0;font-family:"Rubik","Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--accent)}header,main,footer{max-width:1040px;margin:0 auto;padding:0 16px}
+header{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding-top:18px}
+.brand{font-weight:700;font-size:1.4rem}.cartbtn{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}
+.cancel-link{font-weight:700}
+.notice{background:#fff4e5;border:1px solid #f0c48a;color:var(--warn);padding:10px 14px;border-radius:10px;margin:16px 0}
+.hero h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:.4em 0 .2em}.hero p{color:var(--muted);max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:16px;margin:24px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column}
+.card svg{width:100%;height:150px;background:#f1eee8;border-radius:10px}
+.card h2{font-size:1.15rem;margin:.6em 0 .2em}.price{font-weight:700;font-size:1.25rem}.small{font-size:.85rem;color:var(--muted)}
+.card ul{padding-inline-start:1.1em;color:var(--muted);margin:.4em 0 1em}
+.btn{margin-top:auto;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px;font:inherit;cursor:pointer}
+section.policy{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+#cart{position:fixed;inset-block:0;inset-inline-start:0;width:min(380px,100%);background:#fff;border-inline-end:1px solid var(--line);padding:16px;transform:translateX(100%);transition:transform .2s;overflow:auto;box-shadow:0 0 20px #0002}
+#cart.open{transform:none}#cart li{display:flex;justify-content:space-between;gap:8px;margin:.3em 0}
+label{display:block;margin:.5em 0 .1em;font-size:.9rem}input,textarea{width:100%;padding:8px;border:1px solid #b9b3a7;border-radius:8px;font:inherit}
+#place{width:100%;margin-top:12px}
+#paypal-area{margin-top:10px;padding:10px;border:1px dashed #b9b3a7;border-radius:10px;font-size:.85rem;color:var(--muted)}
+footer{color:var(--muted);font-size:.85rem;padding-bottom:40px}
+:focus-visible{outline:3px solid #f2a541;outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">סדר ביתי</div>
+ <nav aria-label="קישורים חשובים"><a class="cancel-link" href="#cancel">ביטול עסקה</a> · <a href="#shipping">משלוח</a> · <a href="#contact">יצירת קשר</a></nav>
+ <button class="cartbtn" aria-controls="cart" aria-expanded="false" id="opencart">סל (<span id="count">0</span>)</button>
+</header>
+<main>
+<p class="notice" role="status" id="modeNotice"><strong>בקרוב: החנות עדיין לא פתוחה להזמנות.</strong> אפשר לעיין במוצרים ובתנאים. ההזמנות והתשלום ייפתחו אחרי השלמת הרישום והבדיקות.</p>
+<section class="hero"><h1>פחות שיער על הספה. פחות שיער בניקוז.</h1>
+<p>שני מוצרים קטנים לבית עם חיות ועם מקלחת עמוסה. המחיר כולל משלוח עד הבית. המוצרים נשלחים ישירות מהספק בחו״ל, ולכן לכל הזמנה מוצג תאריך אספקה אחרון לפני התשלום.</p></section>
+<div class="grid" id="products"></div>
+
+<section class="policy" id="shipping"><h2>משלוח ואספקה</h2>
+<p>המשלוח כלול במחיר. המוצרים נשלחים מהספק בסין ישירות אליכם. זמן האספקה החציוני מסין לישראל הוא כ-9 ימים, ובדרך כלל בין 4 ל-16 ימים. אנחנו מתחייבים לתאריך אספקה אחרון של <strong>21 יום</strong> מההזמנה, והוא מוצג בכל הזמנה. אם המוצר לא הגיע עד התאריך הזה, אפשר לבטל ללא דמי ביטול ולקבל את מלוא הכסף.</p></section>
+
+<section class="policy" id="cancel"><h2>ביטול עסקה והחזרות</h2>
+<ul>
+<li>אפשר לבטל מיום ההזמנה ועד 14 יום מקבלת המוצר או ממסמך הגילוי, המאוחר מביניהם.</li>
+<li>ביטול שלא בגלל פגם: דמי ביטול של 5% מהמחיר או 100 ₪, הנמוך מביניהם. הסכום כולל את כל עלויות המשלוח והאריזה, ולא נגבה דבר מעבר לו.</li>
+<li>מוצר פגום, שונה מהתיאור, או שלא הגיע עד התאריך האחרון: ללא דמי ביטול, ואין צורך לשלוח את המוצר בחזרה.</li>
+<li>אזרחים ותיקים, אנשים עם מוגבלות ועולים חדשים: עד 4 חודשים, כשההזמנה כללה שיחה איתנו.</li>
+<li>ההחזר יבוצע לאמצעי התשלום המקורי בתוך 14 יום מקבלת הודעת הביטול.</li>
+<li>איך מבטלים: במייל, בטלפון או בטופס באתר. נדרשים רק שם ומספר תעודת זהות.</li>
+</ul></section>
+
+<section class="policy" id="contact"><h2>פרטי העסק ויצירת קשר</h2>
+<p id="bizDetails">שם העסק, מספר עוסק, כתובת בישראל, טלפון ודוא״ל יופיעו כאן לפני הפתיחה. החוק מחייב לפרסם אותם במכירה מרחוק.</p></section>
+
+<section class="policy" id="a11y"><h2>הצהרת נגישות</h2><p>האתר נבנה לפי WCAG 2.1 ברמה AA: ניווט מלא במקלדת, טקסט חלופי, ניגודיות מספקת ותמיכה בקוראי מסך. נתקלתם בבעיה? כתבו לנו לכתובת שבפרטי העסק.</p></section>
+</main>
+
+<aside id="cart" aria-label="סל קניות">
+ <h2>הסל שלך</h2><ul id="items"></ul><p>סה״כ לתשלום (כולל משלוח): <strong id="total">0 ₪</strong></p>
+ <p class="small" id="deliverBy"></p>
+ <form id="checkout" novalidate>
+  <label for="fname">שם מלא</label><input id="fname" autocomplete="name" required>
+  <label for="phone">טלפון</label><input id="phone" autocomplete="tel" inputmode="tel" dir="ltr" required>
+  <label for="email">דוא״ל</label><input id="email" type="email" autocomplete="email" dir="ltr" required>
+  <label for="addr">כתובת למשלוח</label><textarea id="addr" rows="2" autocomplete="street-address" required></textarea>
+  <label><input type="checkbox" id="terms" required style="width:auto"> קראתי את מדיניות הביטול ואת תאריך האספקה האחרון</label>
+  <label><input type="checkbox" id="mkt" style="width:auto"> אשמח לקבל עדכונים ומבצעים (לא חובה)</label>
+  <button class="btn" id="place" type="submit">ביצוע הזמנת בדיקה</button>
+ </form>
+ <div id="paypal-area">התשלום יתבצע דרך PayPal, בכרטיס אשראי או בחשבון PayPal. כרגע התשלום כבוי, ושום כסף לא נגבה.</div>
+ <p id="result" role="status"></p>
+</aside>
+
+<footer><p>© סדר ביתי · התמונות הן איורים להמחשה, לא צילומי מוצר · <a href="#cancel">ביטול עסקה</a></p></footer>
+<script>
+const LIVE=false; // stays false until the launch gates in 04_LAUNCH_READINESS.md pass
+const PRELAUNCH=true; // public pre-launch: no checkout form, no personal data collected
+const P=[
+ {id:"roller",name:"רולר רב-פעמי לשיער של חיות, עם מיכל איסוף",price:69,origin:"סין",points:["מגלגלים קדימה ואחורה על הספה, המיטה או מושב הרכב","השיער נאסף לתוך מיכל שמתרוקן בלחיצה, בלי מילויים דביקים","גוף מפלסטיק ABS ובד פוליאסטר"],icon:'<circle cx="70" cy="75" r="32" fill="#226b5d"/><rect x="100" y="68" width="85" height="14" rx="7" fill="#1f2a44"/>'},
+ {id:"drain",name:"מסנני סיליקון לשיער בניקוז, 3 יחידות",price:55,origin:"סין",points:["מונחים על פתח הניקוז במקלחת, באמבטיה או בכיור","עוצרים שיער לפני שהוא סותם את הצינור","סיליקון גמיש שאפשר לשטוף, בקוטר של כ-14.6 ס״מ"],icon:'<circle cx="110" cy="75" r="45" fill="#226b5d"/><g fill="#f1eee8"><circle cx="95" cy="60" r="5"/><circle cx="125" cy="60" r="5"/><circle cx="110" cy="75" r="5"/><circle cx="95" cy="90" r="5"/><circle cx="125" cy="90" r="5"/></g>'},
+ {id:"bundle",name:"הזוג: רולר + 3 מסננים",price:115,origin:"סין",points:["שני המוצרים במשלוח אחד","9 ₪ פחות מקנייה בנפרד"],icon:'<circle cx="65" cy="75" r="28" fill="#226b5d"/><rect x="88" y="69" width="40" height="12" rx="6" fill="#1f2a44"/><circle cx="165" cy="75" r="35" fill="#226b5d"/>'}
+];
+const cart={},el=id=>document.getElementById(id);
+const fmt=d=>d.toLocaleDateString("he-IL",{day:"numeric",month:"long",year:"numeric"});
+el("products").innerHTML=P.map(p=>`<article class="card"><svg viewBox="0 0 220 150" role="img" aria-label="איור להמחשה של ${p.name}">${p.icon}</svg><span class="small">איור להמחשה, לא צילום מוצר</span><h2>${p.name}</h2><div class="price">${p.price} ₪ <span class="small">כולל משלוח</span></div><ul>${p.points.map(x=>`<li>${x}</li>`).join("")}</ul><span class="small">ארץ ייצור: ${p.origin}</span><button class="btn" data-id="${p.id}">הוספה לסל</button></article>`).join("");
+document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;render();});
+function total(){return Object.entries(cart).reduce((s,[id,q])=>s+q*P.find(x=>x.id===id).price,0)}
+function render(){let n=0;el("items").innerHTML=Object.entries(cart).map(([id,q])=>{const p=P.find(x=>x.id===id);n+=q;return `<li><span>${p.name} × ${q}</span><span>${q*p.price} ₪</span></li>`}).join("");el("count").textContent=n;el("total").textContent=total()+" ₪";const d=new Date();d.setDate(d.getDate()+21);el("deliverBy").textContent=n?`תאריך אספקה אחרון: ${fmt(d)}`:"";}
+if(PRELAUNCH){el("checkout").hidden=true;el("paypal-area").textContent="ההזמנות ייפתחו בקרוב. הסל נשמר רק בדפדפן שלך, ולא נאספים כאן פרטים אישיים.";}
+el("opencart").onclick=()=>{const o=el("cart").classList.toggle("open");el("opencart").setAttribute("aria-expanded",o)};
+el("checkout").onsubmit=e=>{e.preventDefault();const f=["fname","phone","email","addr"];const bad=f.filter(i=>!el(i).value.trim());if(!total()){el("result").textContent="הסל ריק.";return}if(bad.length||!el("terms").checked){el("result").textContent="נא למלא את כל השדות ולאשר את מדיניות הביטול.";(el(bad[0])||el("terms")).focus();return}
+ const d=new Date();d.setDate(d.getDate()+21);
+ const order={id:"TEST-"+Date.now(),mode:LIVE?"live":"test",created:new Date().toISOString(),deliverBy:d.toISOString().slice(0,10),items:{...cart},total:total(),marketingOptIn:el("mkt").checked,status:"PAID?NO (test)"};
+ try{const all=JSON.parse(localStorage.getItem("orders")||"[]");all.push(order);localStorage.setItem("orders",JSON.stringify(all))}catch(_){}
+ el("result").textContent=`הזמנת בדיקה ${order.id} נוצרה. לא נגבה כסף. תאריך אספקה אחרון: ${fmt(d)}.`;};
+</script>
+</body>
+</html>
