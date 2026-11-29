@@ -212,4 +212,7 @@ export const server = http.createServer(async (req, res) => {
     send(404, { error: 'not_found' });
   } catch (e) { send(500, { error: 'server_error' }); }
 });
+if (process.argv[1] === fileURLToPath(import.meta.url) && CONFIG.checkoutEnabled && !(SB.url && SB.key && CONFIG.clientId && CONFIG.secret && CONFIG.adminToken.length >= 24)) {
+  console.error('refusing to start: checkout enabled without Supabase, PayPal and admin credentials'); process.exit(1);
+}
 if (process.argv[1] === fileURLToPath(import.meta.url)) server.listen(CONFIG.port, () => console.log('listening', CONFIG.port));
