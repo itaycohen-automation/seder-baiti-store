@@ -157,7 +157,9 @@ export function captureOrder(id, deps = {}) {
     const others = { orders: Object.fromEntries(Object.entries(db.orders).filter(([k]) => k !== id)) };
     const gate = canAccept(others, o.exposure, cfg);
     if (!gate.ok) { o.status = 'REJECTED_LIMIT'; await save(db, deps.file); return [409, { error: gate.reason }]; }
-    const j = await (deps.ppCapture || ppCapture)(o.ppId);
+    let j;
+    try { j = await (deps.ppCapture || ppCapture)(o.ppId); }
+    catch (e) { return [402, { error: 'capture_failed' }]; } // e.g. not yet approved: stays CREATED, retryable
     const v = verifyCapture(j, o.total);
     if (!v.ok) { o.status = 'PAYMENT_FAILED'; o.failReason = v.reason; await save(db, deps.file); return [402, { error: v.reason }]; }
     Object.assign(o, { status: 'PAID', captureId: v.captureId, paidAt: new Date().toISOString() });
