@@ -166,11 +166,26 @@ footer nav a{color:var(--ink);display:inline-block;padding:10px 0}
 <section class="hero">
  <div class="wrap hero-grid">
   <div>
-<div class="gallery">
-    <div class="track" id="gTrack" tabindex="0" role="region" aria-label="תמונות המוצר, החליקו לצדדים"><img src="img/roller-1.webp" width="800" height="800" alt="רולר רב-פעמי לשיער של חיות, מבט מלפנים" fetchpriority="high" decoding="async"><img src="img/roller-2.webp" width="800" height="800" alt="הרולר על ספה, לצד כלבים" loading="lazy" decoding="async"><img src="img/roller-3.webp" width="800" height="800" alt="ארבעה שלבים: מגלגלים, פותחים, מוציאים את השיער, מנגבים" loading="lazy" decoding="async"><img src="img/roller-4.webp" width="800" height="800" alt="מידות הרולר: 19.5 ס״מ רוחב, ידית 11.5 ס״מ" loading="lazy" decoding="async"><img src="img/roller-5.webp" width="800" height="800" alt="שימוש על מיטה, ספה ושטיח" loading="lazy" decoding="async"><img src="img/roller-6.webp" width="800" height="800" alt="חלקי הרולר: מיכל איסוף, כפתור פתיחה, חור לתלייה" loading="lazy" decoding="async"></div>
-    <div class="thumbs" id="gThumbs"><button type="button" aria-label="תמונה 1 מתוך 6" aria-current="true"><img src="img/roller-1.webp" alt="" loading="lazy" width="56" height="56"></button><button type="button" aria-label="תמונה 2 מתוך 6"><img src="img/roller-2.webp" alt="" loading="lazy" width="56" height="56"></button><button type="button" aria-label="תמונה 3 מתוך 6"><img src="img/roller-3.webp" alt="" loading="lazy" width="56" height="56"></button><button type="button" aria-label="תמונה 4 מתוך 6"><img src="img/roller-4.webp" alt="" loading="lazy" width="56" height="56"></button><button type="button" aria-label="תמונה 5 מתוך 6"><img src="img/roller-5.webp" alt="" loading="lazy" width="56" height="56"></button><button type="button" aria-label="תמונה 6 מתוך 6"><img src="img/roller-6.webp" alt="" loading="lazy" width="56" height="56"></button></div>
+  <div class="hero-art">
+    <svg id="heroArt" viewBox="0 0 400 300" role="img" aria-label="איור: רולר עובר על בד של ספה ואוסף שיער של חיות">
+      <defs>
+        <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 4h8M4 0v8" stroke="#3B4350" stroke-width=".6" opacity=".35"/></pattern>
+        <clipPath id="dirty"><rect id="dirtyRect" x="0" y="0" width="400" height="300"/></clipPath>
+      </defs>
+      <rect x="22" y="40" width="356" height="220" rx="26" fill="#2E3440"/>
+      <rect x="22" y="40" width="356" height="220" rx="26" fill="url(#weave)"/>
+      <g id="fur" clip-path="url(#dirty)" stroke="#C9D1D8" stroke-width="1.6" stroke-linecap="round" fill="none"></g>
+      <g id="roller">
+        <path d="M-14 -34 C -12 -70 6 -88 44 -96" stroke="#1D2129" stroke-width="14" stroke-linecap="round" fill="none"/>
+        <path d="M-14 -34 C -12 -70 6 -88 44 -96" stroke="#2448B8" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <rect x="-50" y="-36" width="100" height="52" rx="20" fill="#F7F9F8" stroke="#1D2129" stroke-width="3"/>
+        <path d="M-36 -18h72" stroke="#1D2129" stroke-width="1.6" opacity=".35"/>
+        <rect x="-44" y="10" width="88" height="26" rx="13" fill="#2448B8" stroke="#1D2129" stroke-width="3"/>
+        <path d="M-34 17v12M-22 17v12M-10 17v12M2 17v12M14 17v12M26 17v12" stroke="#fff" stroke-width="1.6" opacity=".55" stroke-linecap="round"/>
+      </g>
+    </svg>
   </div>
-  <p class="art-cap">תמונות המוצר מהספק. צבע המברשת אדום או כחול, לפי המלאי. מידות: 19.5 ס״מ רוחב.</p>
+  <p class="art-cap">איור להמחשה. צילומים שלנו של המוצר יעלו בקרוב.</p>
   </div>
   <div>
     <span class="sticker">בלי דפים דביקים. בלי מילויים.</span>
@@ -209,28 +224,7 @@ footer nav a{color:var(--ink);display:inline-block;padding:10px 0}
     <li><svg viewBox="0 0 96 72" aria-hidden="true"><rect x="28" y="12" width="40" height="48" rx="12" fill="#fff" stroke="#1D2129" stroke-width="2.5"/><path d="M36 40c6-4 10 4 16 0s8 2 10-1M36 47c5-3 9 3 14 0s9 2 12-1" stroke="#9AA3AD" stroke-width="2" stroke-linecap="round" fill="none"/></svg><div><span class="num">שלב 2</span><h3>השיער נאסף פנימה</h3><p style="margin:0;color:var(--soft)">המברשת מעבירה את השיער לתוך המיכל שבגוף הרולר.</p></div></li>
     <li><svg viewBox="0 0 96 72" aria-hidden="true"><path d="M36 26h24l-3 34H39z" fill="#E7ECEA" stroke="#1D2129" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 26h36" stroke="#1D2129" stroke-width="2.5" stroke-linecap="round"/><path d="M48 6v12M42 12l6 6 6-6" stroke="#2448B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><div><span class="num">שלב 3</span><h3>פותחים ומרוקנים לפח</h3><p style="margin:0;color:var(--soft)">המכסה נפתח, השיער יוצא, והרולר מוכן לפעם הבאה.</p></div></li>
   </ol>
-  <div class="explainer">
-  <div class="hero-art">
-    <svg id="heroArt" viewBox="0 0 400 300" role="img" aria-label="איור: רולר עובר על בד של ספה ואוסף שיער של חיות">
-      <defs>
-        <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 4h8M4 0v8" stroke="#3B4350" stroke-width=".6" opacity=".35"/></pattern>
-        <clipPath id="dirty"><rect id="dirtyRect" x="0" y="0" width="400" height="300"/></clipPath>
-      </defs>
-      <rect x="22" y="40" width="356" height="220" rx="26" fill="#2E3440"/>
-      <rect x="22" y="40" width="356" height="220" rx="26" fill="url(#weave)"/>
-      <g id="fur" clip-path="url(#dirty)" stroke="#C9D1D8" stroke-width="1.6" stroke-linecap="round" fill="none"></g>
-      <g id="roller">
-        <path d="M-14 -34 C -12 -70 6 -88 44 -96" stroke="#1D2129" stroke-width="14" stroke-linecap="round" fill="none"/>
-        <path d="M-14 -34 C -12 -70 6 -88 44 -96" stroke="#2448B8" stroke-width="8" stroke-linecap="round" fill="none"/>
-        <rect x="-50" y="-36" width="100" height="52" rx="20" fill="#F7F9F8" stroke="#1D2129" stroke-width="3"/>
-        <path d="M-36 -18h72" stroke="#1D2129" stroke-width="1.6" opacity=".35"/>
-        <rect x="-44" y="10" width="88" height="26" rx="13" fill="#2448B8" stroke="#1D2129" stroke-width="3"/>
-        <path d="M-34 17v12M-22 17v12M-10 17v12M2 17v12M14 17v12M26 17v12" stroke="#fff" stroke-width="1.6" opacity=".55" stroke-linecap="round"/>
-      </g>
-    </svg>
-  </div>
-  <p class="art-cap">איור להמחשה של מה שקורה לבד.</p>
-  </div>
+
  </div>
 </section>
 
@@ -376,11 +370,6 @@ footer nav a{color:var(--ink);display:inline-block;padding:10px 0}
   const place=t=>{const x=80+t*170;roller.setAttribute('transform',`translate(${x} 160)`);dirty.setAttribute('x',String(x+50));dirty.setAttribute('width',String(Math.max(0,400-(x+50))));};
   place(1); // resting state already shows before/after
   if(!reduce&&document.visibilityState==='visible'){let t0=null;const dur=2600;const step=ts=>{t0??=ts;const t=Math.min(1,(ts-t0)/dur);place(t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2);if(t<1)requestAnimationFrame(step);};setTimeout(()=>requestAnimationFrame(step),400);}
-  // product gallery
-  const track=document.getElementById('gTrack'),tb=[...document.querySelectorAll('#gThumbs button')],gi=[...track.querySelectorAll('img')];
-  tb.forEach((b,i)=>b.addEventListener('click',()=>gi[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})));
-  const gio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const i=gi.indexOf(e.target);tb.forEach((b,k)=>b.setAttribute('aria-current',String(k===i)));}},{root:track,threshold:.6});
-  gi.forEach(g=>gio.observe(g));
   // final delivery date
   const dd=new Date();dd.setDate(dd.getDate()+21);
   document.getElementById('dlv').textContent=dd.toLocaleDateString('he-IL',{day:'numeric',month:'long'});
