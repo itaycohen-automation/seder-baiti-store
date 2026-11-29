@@ -53,6 +53,23 @@ async function sbSave(db) {
   if (!r.ok) throw new Error('db_save_' + r.status);
 }
 const useSb = file => !file && SB.url && SB.key;
+
+// ---------- analytics (privacy-light: no IP, no cookies, random visitor id from the browser) ----------
+export const EVENTS = new Set(['pageview', 'buy_click', 'checkout_start', 'purchase', 'outbound']);
+const BOT = /bot|crawl|spider|slurp|headless|preview|facebookexternalhit|whatsapp|telegram|lighthouse|claude|python|curl|wget/i;
+const clip = (v, n = 60) => (typeof v === 'string' ? v.replace(/[^\p{L}\p{N}._\-\/ ]/gu, '').slice(0, n) : null) || null;
+export function cleanEvent(b, ua = '') {
+  if (!b || typeof b !== 'object' || !EVENTS.has(b.e) || BOT.test(ua || '')) return null;
+  return { event: b.e, path: clip(b.p, 80), src: clip(b.s), campaign: clip(b.c), content: clip(b.ct), vid: clip(b.v, 24),
+    value: Number.isFinite(b.val) ? Math.round(b.val * 100) / 100 : null };
+}
+export async function track(row) {
+  if (!row || !SB.url || !SB.key) return false;
+  try {
+    const r = await SB.fetch(`${SB.url}/rest/v1/events`, { method: 'POST', headers: { ...sbHeaders(), Prefer: 'return=minimal' }, body: JSON.stringify(row) });
+    return r.ok;
+  } catch { return false; }
+}
 export async function load(file) {
   if (useSb(file)) return sbLoad();
   try { return JSON.parse(await readFile(file || CONFIG.dataFile, 'utf8')); } catch { return { orders: {} }; }
@@ -142,7 +159,8 @@ export function createOrder(body, deps = {}) {
     const id = 'SB-' + Date.now().toString(36).toUpperCase();
     const ppId = await (deps.ppCreate || ppCreate)(priced.total, id);
     const deliverBy = new Date(Date.now() + 21 * 864e5).toISOString().slice(0, 10);
-    db.orders[id] = { id, ppId, status: 'CREATED', items: body.items, total: priced.total, exposure: priced.exposure, customer: c, marketingOptIn: body.marketingOptIn === true, deliverBy, created: new Date().toISOString() };
+    const att = body.att && typeof body.att === 'object' ? { src: clip(body.att.s), campaign: clip(body.att.c), vid: clip(body.att.v, 24) } : {};
+    db.orders[id] = { id, ppId, status: 'CREATED', items: body.items, total: priced.total, exposure: priced.exposure, customer: c, marketingOptIn: body.marketingOptIn === true, deliverBy, created: new Date().toISOString(), ...att };
     await save(db, deps.file);
     return [201, { id, paypalOrderId: ppId, total: priced.total, deliverBy }];
   });
@@ -164,6 +182,7 @@ export function captureOrder(id, deps = {}) {
     if (!v.ok) { o.status = 'PAYMENT_FAILED'; o.failReason = v.reason; await save(db, deps.file); return [402, { error: v.reason }]; }
     Object.assign(o, { status: 'PAID', captureId: v.captureId, paidAt: new Date().toISOString() });
     await save(db, deps.file);
+    if (!deps.file) track({ event: 'purchase', path: '/', src: o.src || null, campaign: o.campaign || null, content: null, vid: o.vid || null, value: o.total });
     return [200, { id, status: 'PAID', deliverBy: o.deliverBy }];
   });
 }
@@ -202,6 +221,12 @@ export const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/api/status') {
       const db = await load(); const on = CONFIG.checkoutEnabled;
       return send(200, { checkoutEnabled: on, accepting: canAccept(db, 0).ok, ...(on ? { paypalClientId: CONFIG.clientId, paypalEnv: env.PAYPAL_ENV === 'live' ? 'live' : 'sandbox' } : {}) });
+    }
+    if (req.method === 'POST' && url.pathname === '/api/t') {
+      let b = {}; try { b = await body(req); } catch {}
+      const row = cleanEvent(b, req.headers['user-agent']);
+      if (row) track(row); // fire-and-forget; never blocks the visitor
+      res.writeHead(204, { ...cors, 'Cache-Control': 'no-store' }); return res.end();
     }
     if (req.method === 'POST' && url.pathname === '/api/orders') { const [c, o] = await createOrder(await body(req)); return send(c, o); }
     let m;
