@@ -37,7 +37,7 @@ const FIXED_FEE_RESERVE = 1.42; // PayPal fixed fee not refunded (INFERRED)
 // the whole state is one jsonb row (tiny scale: max 1 open order; writes are serialised).
 // Fails CLOSED: any DB error throws (-> 500), never an empty state that would bypass the lock.
 // Otherwise (dev/tests): atomic JSON file.
-export const SB = { url: (env.SUPABASE_URL || '').replace(/\/$/, ''), key: env.SUPABASE_SERVICE_KEY || '', table: 'store_state', row: 'main', fetch: (...a) => fetch(...a) };
+export const SB = { url: (env.SUPABASE_URL || '').trim().replace(/\/$/, ''), key: (env.SUPABASE_SERVICE_KEY || '').replace(/\s+/g, ''), table: 'store_state', row: 'main', fetch: (...a) => fetch(...a) };
 const sbHeaders = () => ({ apikey: SB.key, Authorization: 'Bearer ' + SB.key, 'Content-Type': 'application/json' });
 async function sbLoad() {
   const r = await SB.fetch(`${SB.url}/rest/v1/${SB.table}?id=eq.${SB.row}&select=doc`, { headers: sbHeaders() });
@@ -188,6 +188,7 @@ async function body(req) {
   let s = ''; for await (const c of req) { s += c; if (s.length > 20000) throw new Error('too_large'); }
   return s ? JSON.parse(s) : {};
 }
+const url0 = req => String(req.url || '').split('?')[0].slice(0, 100);
 export const server = http.createServer(async (req, res) => {
   const cors = req.headers.origin && req.headers.origin === CONFIG.allowedOrigin ? { 'Access-Control-Allow-Origin': CONFIG.allowedOrigin, Vary: 'Origin' } : {};
   const send = (code, obj, type = 'application/json') => { res.writeHead(code, { 'Content-Type': type, 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store', ...cors }); res.end(type === 'application/json' ? JSON.stringify(obj) : obj); };
@@ -210,7 +211,7 @@ export const server = http.createServer(async (req, res) => {
       return send(200, await readFile(path.join(DIR, '..', 'store', 'index.html'), 'utf8'), 'text/html; charset=utf-8');
     }
     send(404, { error: 'not_found' });
-  } catch (e) { send(500, { error: 'server_error' }); }
+  } catch (e) { console.error('request_failed', req.method, url0(req), String(e?.message || e).slice(0, 200), e?.cause?.code || ''); send(500, { error: 'server_error' }); }
 });
 if (process.argv[1] === fileURLToPath(import.meta.url) && CONFIG.checkoutEnabled && !(SB.url && SB.key && CONFIG.clientId && CONFIG.secret && CONFIG.adminToken.length >= 24)) {
   console.error('refusing to start: checkout enabled without Supabase, PayPal and admin credentials'); process.exit(1);
