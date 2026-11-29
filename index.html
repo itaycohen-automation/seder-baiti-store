@@ -124,6 +124,11 @@ footer nav a{color:var(--ink);display:inline-block;padding:10px 0}
 .mood{margin:6px 0 22px}.mood img{width:100%;height:auto;border-radius:20px;display:block}.mood figcaption{font-size:13px;color:var(--soft);margin:6px 4px 0}
 /* sticky bar + sheet */
 .sheet{max-height:92vh;overflow-y:auto}
+#waitForm{display:grid;gap:8px;margin-top:6px}
+#waitForm input[type=email]{font:400 17px/1.3 var(--body);padding:12px;border:1px solid var(--line);border-radius:12px;min-height:46px;width:100%}
+#waitForm .chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--soft)}
+#waitForm .chk input{width:20px;height:20px;margin-top:2px;flex:0 0 20px}
+#waitForm .fine{font-size:13px;color:var(--soft)}
 #orderForm{display:grid;gap:10px;margin-top:14px}
 #orderForm label{display:grid;gap:4px;font-size:15px;font-weight:600}
 #orderForm input:not([type=checkbox]),#orderForm textarea{font:400 17px/1.3 var(--body);padding:12px;border:1px solid var(--line);border-radius:12px;min-height:46px;width:100%}
@@ -341,7 +346,14 @@ footer nav a{color:var(--ink);display:inline-block;padding:10px 0}
     <h3 id="sheetTitle" style="margin-bottom:8px">הרולר של בית עם זנב</h3>
     <div class="row"><span>מחיר כולל משלוח</span><b>69 ₪</b></div>
     <div class="row"><span>תאריך אספקה אחרון</span><b id="dlv"></b></div>
-    <div class="note" id="sheetNote">אנחנו משלימים את הרישום ואת בדיקות הספק, ופותחים הזמנות בקרוב. עדיין אי אפשר לשלם כאן, ולא נאספים פרטים.</div>
+    <div class="note" id="sheetNote">אנחנו משלימים את הרישום ואת בדיקות הספק, ופותחים הזמנות בקרוב. עדיין אי אפשר לשלם כאן. אפשר להשאיר מייל, והוא ישמש רק לעדכון על פתיחת ההזמנות.</div>
+    <form id="waitForm" novalidate>
+      <p style="margin:12px 0 6px;font-weight:600">רוצים שנעדכן אתכם כשההזמנות נפתחות?</p>
+      <label class="wl-row"><input name="email" type="email" dir="ltr" autocomplete="email" placeholder="your@email.com" required maxlength="120"></label>
+      <label class="chk"><input type="checkbox" name="consent" required> אני מסכים/ה לקבל מייל אחד כשההזמנות נפתחות. אפשר לבקש מחיקה בכל עת.</label>
+      <button class="btn" type="submit" style="width:100%;margin-top:8px">עדכנו אותי</button>
+      <p class="fine" id="waitMsg" role="status" style="margin:6px 0 0"></p>
+    </form>
     <form id="orderForm" hidden novalidate>
       <label>שם מלא<input name="name" autocomplete="name" required maxlength="120"></label>
       <label>טלפון<input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required pattern="0[0-9\- ]{8,12}" maxlength="20"></label>
@@ -393,7 +405,7 @@ footer nav a{color:var(--ink);display:inline-block;padding:10px 0}
     await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(st.paypalClientId)+'&currency=ILS&intent=capture&components=buttons&locale=he_IL';s.onload=ok;s.onerror=no;document.head.appendChild(s);}).catch(()=>null);
     if(!window.paypal)return;
     note.textContent='ממלאים פרטים למשלוח ומשלמים ב-PayPal. התשלום נגבה רק אחרי האישור שלכם.';
-    form.hidden=false; setBuy('להזמנה · 69 ₪',true);
+    form.hidden=false; document.getElementById('waitForm').hidden=true; setBuy('להזמנה · 69 ₪',true);
     paypal.Buttons({style:{shape:'rect',label:'pay',height:48},
       onClick:(d,actions)=>valid()?actions.resolve():actions.reject(),
       createOrder:async()=>{window.bzTrack&&bzTrack('checkout_start');const f=new FormData(form);const r=await fetch(API+'/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:{roller:1},customer:cust(),termsAccepted:f.get('terms')==='on',marketingOptIn:f.get('mkt')==='on',att:window.bzAtt||null})});const j=await r.json();if(!r.ok){err.textContent=j.error==='order_limit'||j.error==='exposure_cap'?'ההזמנות סגורות זמנית. נסו שוב מאוחר יותר.':'לא הצלחנו ליצור הזמנה. בדקו את הפרטים ונסו שוב.';throw new Error(j.error);}orderId=j.id;return j.paypalOrderId;},
@@ -403,6 +415,14 @@ footer nav a{color:var(--ink);display:inline-block;padding:10px 0}
       onError:()=>{if(!err.textContent)err.textContent='משהו השתבש בתשלום. לא חויבתם. נסו שוב בעוד רגע.';}
     }).render('#ppButtons');
   }
+  // waitlist while checkout is closed (email + explicit consent only)
+  const wf=document.getElementById('waitForm'),wm=document.getElementById('waitMsg');
+  wf.addEventListener('submit',async ev=>{ev.preventDefault();const f=new FormData(wf);
+    if(!wf.checkValidity()){wm.textContent='נא למלא מייל תקין ולאשר את התיבה.';return;}
+    if(!API){wm.textContent='לא הצלחנו לשמור כרגע. נסו שוב מאוחר יותר.';return;}
+    try{const r=await fetch(API+'/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.get('email'),consent:f.get('consent')==='on',att:window.bzAtt||null})});
+      if(r.ok){wf.querySelectorAll('input,button').forEach(e=>e.disabled=true);wm.textContent='תודה! נשלח לכם מייל אחד כשההזמנות נפתחות.';}
+      else wm.textContent='לא הצלחנו לשמור כרגע. נסו שוב מאוחר יותר.';}catch{wm.textContent='לא הצלחנו לשמור כרגע. נסו שוב מאוחר יותר.';}});
   initCheckout();
   // bottom sheet
   const root=document.getElementById('sheetRoot');let last=null;
