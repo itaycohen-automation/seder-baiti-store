@@ -200,7 +200,8 @@ export const server = http.createServer(async (req, res) => {
       res.writeHead(204, { ...cors, 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '600' }); return res.end();
     }
     if (req.method === 'GET' && url.pathname === '/api/status') {
-      const db = await load(); return send(200, { checkoutEnabled: CONFIG.checkoutEnabled, accepting: canAccept(db, 0).ok });
+      const db = await load(); const on = CONFIG.checkoutEnabled;
+      return send(200, { checkoutEnabled: on, accepting: canAccept(db, 0).ok, ...(on ? { paypalClientId: CONFIG.clientId, paypalEnv: env.PAYPAL_ENV === 'live' ? 'live' : 'sandbox' } : {}) });
     }
     if (req.method === 'POST' && url.pathname === '/api/orders') { const [c, o] = await createOrder(await body(req)); return send(c, o); }
     let m;
