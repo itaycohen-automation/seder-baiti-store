@@ -56,5 +56,21 @@ a{color:var(--collar)}
 </article>
 </main>
 <footer><div class="wrap">בית עם זנב · מדריכים לבית עם חיות</div></footer>
+<script>
+(function(){try{
+var API=location.hostname==='seder-baiti.onrender.com'?'https://seder-baiti-api.onrender.com':(new URLSearchParams(location.search).get('api')||'');
+var q=new URLSearchParams(location.search);
+if(q.get('internal')==='1')localStorage.setItem('bz_int','1');if(q.get('internal')==='0')localStorage.removeItem('bz_int');
+if(!API||localStorage.getItem('bz_int')||navigator.webdriver)return;
+var v=localStorage.getItem('bz_v');if(!v){v=Math.random().toString(36).slice(2,12);localStorage.setItem('bz_v',v);}
+var a=JSON.parse(sessionStorage.getItem('bz_a')||'null');
+if(q.get('utm_source')){a={s:q.get('utm_source'),c:q.get('utm_campaign'),ct:q.get('utm_content')};sessionStorage.setItem('bz_a',JSON.stringify(a));}
+else if(!a){var r=document.referrer||'';a={s:/tiktok/.test(r)?'tiktok':/youtu/.test(r)?'youtube':/instagram/.test(r)?'instagram':/facebook|fb\./.test(r)?'facebook':/google\./.test(r)?'google':(r&&r.indexOf(location.host)<0)?'referral':'direct'};sessionStorage.setItem('bz_a',JSON.stringify(a));}
+window.bzAtt={s:a.s,c:a.c,v:v};
+window.bzTrack=function(e,val){try{navigator.sendBeacon(API+'/api/t',JSON.stringify({e:e,p:location.pathname,s:a.s,c:a.c,ct:a.ct,v:v,val:val}));}catch(_){}};
+bzTrack('pageview');
+document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest&&ev.target.closest('[data-buy]');if(t)bzTrack('buy_click');},true);
+}catch(_){}})();
+</script>
 </body>
 </html>

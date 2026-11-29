@@ -396,7 +396,7 @@ footer nav a{color:var(--ink);display:inline-block;padding:10px 0}
     form.hidden=false; setBuy('להזמנה · 69 ₪',true);
     paypal.Buttons({style:{shape:'rect',label:'pay',height:48},
       onClick:(d,actions)=>valid()?actions.resolve():actions.reject(),
-      createOrder:async()=>{const f=new FormData(form);const r=await fetch(API+'/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:{roller:1},customer:cust(),termsAccepted:f.get('terms')==='on',marketingOptIn:f.get('mkt')==='on'})});const j=await r.json();if(!r.ok){err.textContent=j.error==='order_limit'||j.error==='exposure_cap'?'ההזמנות סגורות זמנית. נסו שוב מאוחר יותר.':'לא הצלחנו ליצור הזמנה. בדקו את הפרטים ונסו שוב.';throw new Error(j.error);}orderId=j.id;return j.paypalOrderId;},
+      createOrder:async()=>{window.bzTrack&&bzTrack('checkout_start');const f=new FormData(form);const r=await fetch(API+'/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:{roller:1},customer:cust(),termsAccepted:f.get('terms')==='on',marketingOptIn:f.get('mkt')==='on',att:window.bzAtt||null})});const j=await r.json();if(!r.ok){err.textContent=j.error==='order_limit'||j.error==='exposure_cap'?'ההזמנות סגורות זמנית. נסו שוב מאוחר יותר.':'לא הצלחנו ליצור הזמנה. בדקו את הפרטים ונסו שוב.';throw new Error(j.error);}orderId=j.id;return j.paypalOrderId;},
       onApprove:async()=>{const r=await fetch(API+'/api/orders/'+orderId+'/capture',{method:'POST'});const j=await r.json();
         if(r.ok&&j.status==='PAID'){form.hidden=true;note.hidden=true;done.hidden=false;done.textContent='תודה! ההזמנה '+j.id+' שולמה. שלחנו אישור למייל, והמשלוח יגיע עד '+new Date(j.deliverBy).toLocaleDateString('he-IL',{day:'numeric',month:'long'})+'.';setBuy('ההזמנה התקבלה',false);}
         else err.textContent='התשלום לא הושלם ולא חויבתם. אפשר לנסות שוב.';},
@@ -412,6 +412,22 @@ footer nav a{color:var(--ink);display:inline-block;padding:10px 0}
   root.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',close));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('open'))close();});
 })();
+</script>
+<script>
+(function(){try{
+var API=location.hostname==='seder-baiti.onrender.com'?'https://seder-baiti-api.onrender.com':(new URLSearchParams(location.search).get('api')||'');
+var q=new URLSearchParams(location.search);
+if(q.get('internal')==='1')localStorage.setItem('bz_int','1');if(q.get('internal')==='0')localStorage.removeItem('bz_int');
+if(!API||localStorage.getItem('bz_int')||navigator.webdriver)return;
+var v=localStorage.getItem('bz_v');if(!v){v=Math.random().toString(36).slice(2,12);localStorage.setItem('bz_v',v);}
+var a=JSON.parse(sessionStorage.getItem('bz_a')||'null');
+if(q.get('utm_source')){a={s:q.get('utm_source'),c:q.get('utm_campaign'),ct:q.get('utm_content')};sessionStorage.setItem('bz_a',JSON.stringify(a));}
+else if(!a){var r=document.referrer||'';a={s:/tiktok/.test(r)?'tiktok':/youtu/.test(r)?'youtube':/instagram/.test(r)?'instagram':/facebook|fb\./.test(r)?'facebook':/google\./.test(r)?'google':(r&&r.indexOf(location.host)<0)?'referral':'direct'};sessionStorage.setItem('bz_a',JSON.stringify(a));}
+window.bzAtt={s:a.s,c:a.c,v:v};
+window.bzTrack=function(e,val){try{navigator.sendBeacon(API+'/api/t',JSON.stringify({e:e,p:location.pathname,s:a.s,c:a.c,ct:a.ct,v:v,val:val}));}catch(_){}};
+bzTrack('pageview');
+document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest&&ev.target.closest('[data-buy]');if(t)bzTrack('buy_click');},true);
+}catch(_){}})();
 </script>
 </body>
 </html>
