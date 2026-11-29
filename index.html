@@ -122,6 +122,14 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:14px}
 footer nav a{color:var(--ink);display:inline-block;padding:10px 0}
 
 /* sticky bar + sheet */
+.sheet{max-height:92vh;overflow-y:auto}
+#orderForm{display:grid;gap:10px;margin-top:14px}
+#orderForm label{display:grid;gap:4px;font-size:15px;font-weight:600}
+#orderForm input:not([type=checkbox]),#orderForm textarea{font:400 17px/1.3 var(--body);padding:12px;border:1px solid var(--line);border-radius:12px;min-height:46px;width:100%}
+#orderForm .chk{display:flex;gap:8px;align-items:flex-start;font-weight:400}
+#orderForm .chk input{width:20px;height:20px;margin-top:2px;flex:0 0 20px}
+#orderForm .err{color:#B3261E;margin:0;min-height:1em;font-size:15px}
+#orderForm .fine{font-size:13px;color:var(--soft);margin:0}
 .bar{position:fixed;inset-inline:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;gap:12px;align-items:center;transform:translateY(110%);transition:transform .25s ease;z-index:20}
 .bar.show{transform:none}
 .bar .p{font-family:var(--display);font-size:24px;line-height:1}
@@ -289,7 +297,7 @@ footer nav a{color:var(--ink);display:inline-block;padding:10px 0}
 
 <section class="band" style="padding-top:0">
  <div class="wrap">
-  <h2>שאלות שאנשים שואלים</h2>
+  <h2 id="faq">שאלות שאנשים שואלים</h2>
   <details><summary>זה עובד גם על שיער ארוך?</summary><p>כן, הוא אוסף שיער קצר וארוך מבדים. אחרי כמה מעברים על אזור גדול כדאי לרוקן את המיכל.</p></details>
   <details><summary>אפשר להשתמש על ספת עור?</summary><p>לא. הוא נועד לבדים, ועל עור הוא עלול להשאיר סימנים.</p></details>
   <details><summary>צריך סוללות או מילויים?</summary><p>לא. אין בו חשמל, סוללות או דפים דביקים. הוא עובד ממגע עם הבד.</p></details>
@@ -338,6 +346,18 @@ footer nav a{color:var(--ink);display:inline-block;padding:10px 0}
     <div class="row"><span>מחיר כולל משלוח</span><b>69 ₪</b></div>
     <div class="row"><span>תאריך אספקה אחרון</span><b id="dlv"></b></div>
     <div class="note" id="sheetNote">אנחנו משלימים את הרישום ואת בדיקות הספק, ופותחים הזמנות בקרוב. עדיין אי אפשר לשלם כאן, ולא נאספים פרטים.</div>
+    <form id="orderForm" hidden novalidate>
+      <label>שם מלא<input name="name" autocomplete="name" required maxlength="120"></label>
+      <label>טלפון<input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required pattern="0[0-9\- ]{8,12}" maxlength="20"></label>
+      <label>אימייל<input name="email" type="email" autocomplete="email" dir="ltr" required maxlength="120"></label>
+      <label>כתובת למשלוח (רחוב, מספר, דירה, עיר)<textarea name="address" autocomplete="street-address" rows="2" required maxlength="250"></textarea></label>
+      <label class="chk"><input type="checkbox" name="terms" required> קראתי ואני מאשר/ת את <a href="#cancel" target="_blank">תנאי הביטול וההחזרות</a></label>
+      <label class="chk"><input type="checkbox" name="mkt"> אשמח לקבל עדכונים במייל (לא חובה)</label>
+      <p class="err" id="formErr" role="alert"></p>
+      <div id="ppButtons"></div>
+      <p class="fine">התשלום מתבצע ב-PayPal (חשבון או כרטיס אשראי). אנחנו לא רואים ולא שומרים פרטי כרטיס.</p>
+    </form>
+    <div class="note" id="doneNote" hidden role="status"></div>
   </div>
 </div>
 
@@ -367,6 +387,32 @@ footer nav a{color:var(--ink);display:inline-block;padding:10px 0}
   // sticky bar after hero
   const bar=document.getElementById('bar'),hero=document.querySelector('.hero');
   new IntersectionObserver(([e])=>{const show=!e.isIntersecting;bar.classList.toggle('show',show);bar.setAttribute('aria-hidden',String(!show));bar.querySelector('button').tabIndex=show?0:-1;}).observe(hero);
+  // checkout: opens only when the order API says so (server-side gates; checkout OFF by default)
+  const API=location.hostname==='seder-baiti.onrender.com'?'https://seder-baiti-api.onrender.com':(new URLSearchParams(location.search).get('api')||'');
+  const form=document.getElementById('orderForm'),err=document.getElementById('formErr'),note=document.getElementById('sheetNote'),done=document.getElementById('doneNote');
+  const setBuy=(txt,on)=>document.querySelectorAll('[data-buy]').forEach(b=>{b.textContent=txt;b.setAttribute('aria-disabled',String(!on));});
+  const cust=()=>{const f=new FormData(form);return{name:f.get('name').trim(),phone:f.get('phone').trim(),email:f.get('email').trim(),address:f.get('address').trim()};};
+  const valid=()=>{if(!form.checkValidity()){const bad=form.querySelector(':invalid');err.textContent=bad.type==='checkbox'?'יש לאשר את תנאי הביטול וההחזרות.':'נא למלא: '+(bad.closest('label').firstChild.textContent.trim());bad.focus();return false;}err.textContent='';return true;};
+  let orderId=null;
+  async function initCheckout(){
+    if(!API)return;
+    let st; try{const ac=new AbortController();setTimeout(()=>ac.abort(),60000);st=await (await fetch(API+'/api/status',{signal:ac.signal})).json();}catch{return;}
+    if(!st.checkoutEnabled||!st.paypalClientId)return;
+    if(!st.accepting){note.textContent='ההזמנות סגורות זמנית כי יש הזמנה בטיפול. נפתח שוב בקרוב.';return;}
+    await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(st.paypalClientId)+'&currency=ILS&intent=capture&components=buttons&locale=he_IL';s.onload=ok;s.onerror=no;document.head.appendChild(s);}).catch(()=>null);
+    if(!window.paypal)return;
+    note.textContent='ממלאים פרטים למשלוח ומשלמים ב-PayPal. התשלום נגבה רק אחרי האישור שלכם.';
+    form.hidden=false; setBuy('להזמנה · 69 ₪',true);
+    paypal.Buttons({style:{shape:'rect',label:'pay',height:48},
+      onClick:(d,actions)=>valid()?actions.resolve():actions.reject(),
+      createOrder:async()=>{const f=new FormData(form);const r=await fetch(API+'/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:{roller:1},customer:cust(),termsAccepted:f.get('terms')==='on',marketingOptIn:f.get('mkt')==='on'})});const j=await r.json();if(!r.ok){err.textContent=j.error==='order_limit'||j.error==='exposure_cap'?'ההזמנות סגורות זמנית. נסו שוב מאוחר יותר.':'לא הצלחנו ליצור הזמנה. בדקו את הפרטים ונסו שוב.';throw new Error(j.error);}orderId=j.id;return j.paypalOrderId;},
+      onApprove:async()=>{const r=await fetch(API+'/api/orders/'+orderId+'/capture',{method:'POST'});const j=await r.json();
+        if(r.ok&&j.status==='PAID'){form.hidden=true;note.hidden=true;done.hidden=false;done.textContent='תודה! ההזמנה '+j.id+' שולמה. שלחנו אישור למייל, והמשלוח יגיע עד '+new Date(j.deliverBy).toLocaleDateString('he-IL',{day:'numeric',month:'long'})+'.';setBuy('ההזמנה התקבלה',false);}
+        else err.textContent='התשלום לא הושלם ולא חויבתם. אפשר לנסות שוב.';},
+      onError:()=>{if(!err.textContent)err.textContent='משהו השתבש בתשלום. לא חויבתם. נסו שוב בעוד רגע.';}
+    }).render('#ppButtons');
+  }
+  initCheckout();
   // bottom sheet
   const root=document.getElementById('sheetRoot');let last=null;
   const open=b=>{last=b;root.classList.add('open');root.querySelector('.close').focus();};
