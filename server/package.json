@@ -1,0 +1,7 @@
+{
+  "name": "seder-baiti-order-api",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.mjs", "test": "node --test" }
+}
