@@ -55,7 +55,18 @@ async function sbSave(db) {
 const useSb = file => !file && SB.url && SB.key;
 
 // ---------- analytics (privacy-light: no IP, no cookies, random visitor id from the browser) ----------
-export const EVENTS = new Set(['pageview', 'buy_click', 'checkout_start', 'purchase', 'outbound']);
+export const EVENTS = new Set(['pageview', 'buy_click', 'checkout_start', 'purchase', 'outbound', 'waitlist']);
+// waitlist: email + explicit consent only, used once to announce that orders opened
+export function cleanWaitlist(b) {
+  const email = typeof b?.email === 'string' ? b.email.trim().toLowerCase() : '';
+  if (b?.consent !== true || email.length > 120 || !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(email)) return null;
+  return { email, consent: true, src: clip(b.att?.s), campaign: clip(b.att?.c) };
+}
+export async function waitlistAdd(row) {
+  if (!row || !SB.url || !SB.key) return false;
+  const r = await SB.fetch(`${SB.url}/rest/v1/waitlist?on_conflict=email`, { method: 'POST', headers: { ...sbHeaders(), Prefer: 'resolution=ignore-duplicates,return=minimal' }, body: JSON.stringify(row) });
+  return r.ok;
+}
 const BOT = /bot|crawl|spider|slurp|headless|preview|facebookexternalhit|whatsapp|telegram|lighthouse|claude|python|curl|wget/i;
 const clip = (v, n = 60) => (typeof v === 'string' ? v.replace(/[^\p{L}\p{N}._\-\/ ]/gu, '').slice(0, n) : null) || null;
 export function cleanEvent(b, ua = '') {
@@ -227,6 +238,14 @@ export const server = http.createServer(async (req, res) => {
       const row = cleanEvent(b, req.headers['user-agent']);
       if (row) track(row); // fire-and-forget; never blocks the visitor
       res.writeHead(204, { ...cors, 'Cache-Control': 'no-store' }); return res.end();
+    }
+    if (req.method === 'POST' && url.pathname === '/api/waitlist') {
+      let b = {}; try { b = await body(req); } catch {}
+      const row = cleanWaitlist(b);
+      if (!row) return send(400, { error: 'invalid' });
+      const ok = await waitlistAdd(row);
+      if (ok) track({ event: 'waitlist', path: '/', src: row.src, campaign: row.campaign, content: null, vid: null, value: null });
+      return send(ok ? 201 : 503, ok ? { ok: true } : { error: 'unavailable' });
     }
     if (req.method === 'POST' && url.pathname === '/api/orders') { const [c, o] = await createOrder(await body(req)); return send(c, o); }
     let m;
